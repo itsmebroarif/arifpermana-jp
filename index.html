@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>アリフ・ペルマナ・プトゥラスリャナ | フルスタック・ソフトウェアエンジニア</title>
-  <meta name="description" content="アリフ・ペルマナ・プトゥラスリャナ（itsmebroarif）の公式ポートフォリオ。5年以上の実務経験を持つフルスタック・ソフトウェアエンジニアおよびKafeinarts創業者。" />
-  
-  <!-- Google Fonts: Noto Sans JP, Plus Jakarta Sans, JetBrains Mono -->
+  <title>アリフ・ペルマナ・プトラ・スリャナ | フルスタック・ソフトウェアエンジニア</title>
+  <meta name="description" content="アリフ・ペルマナ・プトラ・スリャナ（itsmebroarif）公式ポートフォリオ。エンタープライズ向けWebアプリケーション、病院情報管理システム（SIMRS）、SaaSアーキテクチャ設計・開発。" />
+
+  <!-- Google Fonts: Noto Sans JP, Noto Serif JP, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Lucide Icons -->
+
+  <!-- Three.js & Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -23,21 +24,18 @@
         extend: {
           fontFamily: {
             sans: ['"Noto Sans JP"', '"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
             en: ['"Plus Jakarta Sans"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            washi: '#F8FAFC',
-            sumi: '#0F172A',
+            washi: '#F6F8FB',
+            sumi: '#0B1324',
             slatejp: '#475569',
             aiiro: '#1269CC',
-            aiiroDark: '#0D4F9B',
+            aiiroDark: '#0C4A94',
             sora: '#6D9AC7',
             borderjp: '#E2E8F0',
-          },
-          boxShadow: {
-            'bento': '0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
-            'bento-hover': '0 10px 25px -5px rgba(18, 105, 204, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04)',
           }
         }
       }
@@ -46,54 +44,124 @@
 
   <style>
     body {
-      background-color: #F8FAFC;
-      color: #0F172A;
+      background-color: #F6F8FB;
+      color: #0B1324;
       font-feature-settings: "palt";
-      letter-spacing: 0.02em;
+      letter-spacing: 0.025em;
+      overflow-x: hidden;
     }
 
-    /* Subtle Japanese Grid Paper Background */
-    .jp-grid-bg {
-      background-image: 
-        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
-      background-size: 32px 32px;
+    /* Three.js Fixed Interactive Canvas */
+    #three-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
     }
 
+    /* Bento Card Glass-Washi Surface */
     .bento-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 16px;
-      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), 
-                  border-color 0.22s ease, 
-                  box-shadow 0.22s ease;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 2px 10px rgba(11, 19, 36, 0.03);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+      will-change: transform;
     }
 
     .bento-card:hover {
-      transform: translateY(-2px);
       border-color: #6D9AC7;
-      box-shadow: 0 10px 25px -5px rgba(18, 105, 204, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 14px 32px -8px rgba(18, 105, 204, 0.11), 0 4px 12px -4px rgba(11, 19, 36, 0.05);
     }
 
     .section-kicker {
       font-family: "JetBrains Mono", monospace;
       font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: #1269CC;
       text-transform: uppercase;
     }
+
+    /* JIS Rirekisho Styles inside Modal */
+    .rirekisho-paper {
+      font-family: "Yu Gothic", "Noto Sans JP", sans-serif;
+      color: #111;
+      font-size: 9pt;
+      line-height: 1.3;
+      background: #fff;
+    }
+    .rirekisho-paper h1.r-title {
+      font-family: "Noto Serif JP", "Yu Mincho", serif;
+      font-size: 20pt;
+      letter-spacing: 12pt;
+      text-align: center;
+      font-weight: 700;
+    }
+    .rirekisho-paper table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .rirekisho-paper td, .rirekisho-paper th {
+      border: 1px solid #333;
+      padding: 4px 7px;
+      vertical-align: top;
+    }
+    .rirekisho-paper .r-label {
+      font-size: 7.8pt;
+      color: #222;
+      white-space: nowrap;
+      background: #f2f2f2;
+    }
+    .rirekisho-paper .r-sec {
+      background: #e8e8e8;
+      font-weight: 700;
+      font-size: 10pt;
+      padding: 4px 7px;
+      border: 1px solid #333;
+      margin-top: 10px;
+      letter-spacing: 2pt;
+    }
+    .rirekisho-paper .r-box {
+      border: 1px solid #333;
+      border-top: none;
+      padding: 6px 8px;
+      font-size: 8.8pt;
+      white-space: pre-line;
+    }
+
+    /* Print Media Query for Direct Rirekisho Printing */
+    @media print {
+      body * { visibility: hidden; }
+      #rirekisho-printable, #rirekisho-printable * { visibility: visible; }
+      #rirekisho-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
-<body class="jp-grid-bg antialiased selection:bg-aiiro selection:text-white">
+<body class="antialiased selection:bg-aiiro selection:text-white">
+
+  <!-- Three.js 3D Architectural Background -->
+  <canvas id="three-canvas"></canvas>
 
   <!-- Sticky Formal Header -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-borderjp">
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-borderjp">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-aiiro text-white flex items-center justify-center font-en font-bold text-sm tracking-wider group-hover:bg-aiiroDark transition-colors">
-          AP
-        </div>
+        <img src="image_e2aa7b.png" alt="アリフ・ペルマナ・プトラ・スリャナ" class="w-9 h-9 rounded-xl object-cover border border-borderjp group-hover:border-aiiro transition-colors">
         <div class="leading-tight">
           <div class="text-sm font-bold text-sumi">アリフ・ペルマナ</div>
           <div class="text-[11px] font-mono text-slatejp">@itsmebroarif</div>
@@ -101,578 +169,974 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slatejp">
-        <a href="#about" class="hover:text-aiiro transition-colors">概要</a>
-        <a href="#skills" class="hover:text-aiiro transition-colors">技術領域</a>
-        <a href="#projects" class="hover:text-aiiro transition-colors">制作実績</a>
-        <a href="#career" class="hover:text-aiiro transition-colors">職務経歴・資格</a>
+        <a href="#about" class="hover:text-aiiro transition-colors">概要・人物像</a>
+        <a href="#architecture" class="hover:text-aiiro transition-colors">技術設計基盤</a>
+        <a href="#projects" class="hover:text-aiiro transition-colors">開発実績詳細</a>
+        <a href="#career" class="hover:text-aiiro transition-colors">職歴・学歴</a>
         <a href="#contact" class="hover:text-aiiro transition-colors">お問い合わせ</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          業務委託・正社員相談可
-        </span>
-        <a href="#contact" class="px-3.5 py-2 rounded-xl bg-sumi text-white text-xs font-medium hover:bg-aiiro transition-colors">
-          ご連絡はこちら
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openRirekisho()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-aiiro/40 text-aiiro text-xs font-bold hover:bg-aiiro hover:text-white transition-colors cursor-pointer">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          履歴書プレビュー
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sumi text-white text-xs font-medium hover:bg-aiiro transition-colors">
+          ご相談・連絡
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
 
-    <!-- SECTION 1: HERO BENTO GRID -->
-    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-      
-      <!-- Main Introduction Card (8 cols) -->
-      <div class="bento-card lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between">
+    <!-- SECTION 1: HERO & EXECUTIVE PROFILE BENTO (Parallax Layer) -->
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+      <!-- Main Executive Intro (8 cols) -->
+      <div class="bento-card parallax-el lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between" data-speed="0.025">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              日本・韓国・グローバル案件 リモート対応可能
+            </span>
             <span class="px-2.5 py-1 rounded-md bg-blue-50 text-aiiro border border-blue-100 text-[11px] font-medium">
               フルスタック・ソフトウェアエンジニア
             </span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slatejp text-[11px] font-medium">
-              Kafeinarts 創業者 / SPVエンジニア
-            </span>
           </div>
 
-          <p class="text-xs text-slatejp mb-1">はじめまして。ご覧いただきありがとうございます。</p>
+          <p class="text-xs text-slatejp mb-1">はじめまして。ポートフォリオをご覧いただき誠にありがとうございます。</p>
+          <p class="text-[11px] text-slatejp tracking-widest mb-0.5">アリフ・ペルマナ・プトラ・スリャナ</p>
           <h1 class="text-2xl sm:text-3xl font-bold text-sumi tracking-tight leading-snug mb-2">
-            アリフ・ペルマナ・プトゥラスリャナ
+            Arif Permana Putrasuryana
           </h1>
-          <p class="font-en text-xs sm:text-sm text-slatejp font-medium mb-5">
-            Arif Permana Putrasuryana (Handle: <span class="font-mono text-aiiro">itsmebroarif</span>)
+          <p class="font-mono text-xs text-aiiro mb-5">
+            Fullstack Software Engineer / System Architect / Kafeinarts Studio 代表
           </p>
 
-          <p class="text-sm text-slatejp leading-relaxed mb-6">
-            Webシステム開発において<strong class="text-sumi font-semibold">5年以上の実務経験</strong>を有するフルスタックエンジニアです。医療機関向け情報システム（SIMRS・クリニック管理システム）の設計・運用をはじめ、自社SaaSプロダクト（POS・LMS・CMS）の開発、大規模マラソン大会のRFID計測システムまで、堅牢で実用性の高い業務システムを一貫して構築しております。
-          </p>
+          <div class="space-y-3 text-xs sm:text-sm text-slatejp leading-relaxed mb-6">
+            <p>
+              2019年にソフトウェア工学を専攻して卒業後、2021年より<strong class="text-sumi font-semibold">LaravelおよびVue.js・Quasar Framework</strong>を中核技術としたエンタープライズWebシステムの設計・開発に従事しております。
+            </p>
+            <p>
+              中核実績である<strong class="text-sumi font-semibold">病院情報管理システム（SIMRS）</strong>では、受付・外来・入院・薬局・検査室・会計・経営レポーティングまでの一連の医療業務フローを統合したREST API基盤と、デスクトップ・モバイル双方に対応する単一コードベースUIを実装いたしました。さらに日本・韓国クライアント向けのLMSや大規模マラソン大会のRFID記録計測基盤など、高い信頼性と拡張性が求められる業務システムの構築を一貫して担っております。
+            </p>
+          </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-aiiro text-white text-xs font-medium hover:bg-aiiroDark transition-colors">
-              <i data-lucide="folder-kanban" class="w-4 h-4"></i>
-              制作実績を見る
-            </a>
-            <a href="https://arifpermana.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-borderjp text-sumi text-xs font-medium hover:border-aiiro hover:text-aiiro transition-colors">
-              <i data-lucide="globe" class="w-4 h-4"></i>
-              公式Webサイト
+        <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="openRirekisho()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-aiiro text-white text-xs font-bold hover:bg-aiiroDark transition-colors shadow-sm cursor-pointer">
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+              JIS規格 履歴書を閲覧・印刷
+            </button>
+            <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-borderjp text-sumi text-xs font-medium hover:border-aiiro hover:text-aiiro transition-colors">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              システム開発実績へ
             </a>
           </div>
 
-          <div class="flex items-center gap-4 text-xs text-slatejp">
-            <div class="text-right">
-              <div class="font-en font-bold text-base text-sumi">5+ 年</div>
-              <div class="text-[11px]">開発実務経験</div>
+          <div class="flex items-center gap-4 text-xs">
+            <div>
+              <div class="font-en font-bold text-base text-sumi">2021年〜</div>
+              <div class="text-[11px] text-slatejp">商用開発実務</div>
             </div>
             <div class="h-7 w-px bg-slate-200"></div>
-            <div class="text-right">
-              <div class="font-en font-bold text-base text-sumi">15+ 件</div>
-              <div class="text-[11px]">商用システム構築</div>
+            <div>
+              <div class="font-en font-bold text-base text-sumi">日・韓・国際</div>
+              <div class="text-[11px] text-slatejp">越境リモート実績</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Profile & Quick Spec Card (4 cols) -->
-      <div class="bento-card lg:col-span-4 p-6 flex flex-col justify-between bg-gradient-to-b from-white to-slate-50/60">
+      <!-- Portrait & Personal Specification Card (4 cols) -->
+      <div class="bento-card parallax-el lg:col-span-4 p-6 flex flex-col justify-between" data-speed="-0.02">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="section-kicker">PROFILE SPEC</span>
-            <span class="font-mono text-[11px] text-slatejp">ID: #2026-JP</span>
+          <div class="flex items-center justify-between mb-4">
+            <span class="section-kicker">IDENTITY & BIO</span>
+            <span class="font-mono text-[11px] text-slatejp">JIS-A4 SYNCED</span>
           </div>
 
-          <div class="flex items-center gap-3.5 mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-aiiro/10 border border-aiiro/20 flex items-center justify-center text-aiiro font-en font-bold text-lg">
-              AP
-            </div>
+          <div class="flex items-center gap-4 mb-5 p-3 rounded-2xl bg-slate-50/90 border border-slate-100">
+            <img src="image_e2aa7b.png" alt="アリフ・ペルマナ・プトラ・スリャナ 証明写真" class="w-20 h-24 rounded-xl object-cover border border-slate-300 shadow-sm shrink-0 bg-white">
             <div>
-              <div class="text-sm font-bold text-sumi">Arif Permana P.</div>
-              <div class="text-xs text-slatejp">システムアーキテクト</div>
+              <div class="text-[10px] text-slatejp">氏名（フリガナ）</div>
+              <div class="text-xs font-bold text-sumi leading-snug mb-1">アリフ・ペルマナ・プトラ・スリャナ</div>
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-medium text-aiiro">
+                <i data-lucide="calendar" class="w-3 h-3"></i>
+                2003年12月18日生（満22歳）
+              </div>
             </div>
           </div>
 
-          <dl class="space-y-3 text-xs border-t border-slate-100 pt-4">
-            <div class="flex justify-between gap-2">
-              <dt class="text-slatejp flex items-center gap-1.5">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-aiiro"></i>
-                居住地
-              </dt>
-              <dd class="font-medium text-sumi text-right">インドネシア・西ジャワ州デポック</dd>
+          <dl class="space-y-2.5 text-xs">
+            <div class="flex justify-between gap-2 pb-2 border-b border-slate-100">
+              <dt class="text-slatejp">国籍・性別</dt>
+              <dd class="font-medium text-sumi">インドネシア国籍 / 男性</dd>
+            </div>
+            <div class="flex justify-between gap-2 pb-2 border-b border-slate-100">
+              <dt class="text-slatejp">現住所</dt>
+              <dd class="font-medium text-sumi text-right">〒16415 西ジャワ州デポック市</dd>
+            </div>
+            <div class="flex justify-between gap-2 pb-2 border-b border-slate-100">
+              <dt class="text-slatejp">携帯電話 / WhatsApp</dt>
+              <dd class="font-mono font-medium text-aiiro text-right">+62 858-1704-8266</dd>
+            </div>
+            <div class="flex justify-between gap-2 pb-2 border-b border-slate-100">
+              <dt class="text-slatejp">電子メール</dt>
+              <dd class="font-mono font-medium text-sumi text-right">codewitharif01@gmail.com</dd>
             </div>
             <div class="flex justify-between gap-2">
-              <dt class="text-slatejp flex items-center gap-1.5">
-                <i data-lucide="briefcase" class="w-3.5 h-3.5 text-aiiro"></i>
-                希望勤務地
-              </dt>
-              <dd class="font-medium text-sumi text-right">ジャボデタベック・カラワン・スラバヤ・リモート</dd>
-            </div>
-            <div class="flex justify-between gap-2">
-              <dt class="text-slatejp flex items-center gap-1.5">
-                <i data-lucide="languages" class="w-3.5 h-3.5 text-aiiro"></i>
-                対応言語
-              </dt>
-              <dd class="font-medium text-sumi text-right">インドネシア語 / 英語 / 日本語</dd>
-            </div>
-            <div class="flex justify-between gap-2">
-              <dt class="text-slatejp flex items-center gap-1.5">
-                <i data-lucide="building-2" class="w-3.5 h-3.5 text-aiiro"></i>
-                所属組織
-              </dt>
-              <dd class="font-medium text-sumi text-right">Kafeinarts / Sintesa Persada</dd>
+              <dt class="text-slatejp">対応可能領域</dt>
+              <dd class="font-medium text-sumi text-right">要件定義・API設計・UI実装・保守</dd>
             </div>
           </dl>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-          <span class="text-slatejp">GitHub / SNS</span>
+        <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] text-slatejp">公式アカウント</span>
           <div class="flex items-center gap-2">
-            <a href="https://github.com/itsmebroarif" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-lg border border-borderjp bg-white text-slatejp hover:text-aiiro hover:border-aiiro transition-colors">
+            <a href="https://github.com/itsmebroarif" target="_blank" rel="noopener noreferrer" title="GitHub" class="p-2 rounded-lg border border-borderjp bg-white text-slatejp hover:text-aiiro hover:border-aiiro transition-colors">
               <i data-lucide="github" class="w-4 h-4"></i>
             </a>
-            <a href="https://kafeinarts.web.id" target="_blank" rel="noopener noreferrer" aria-label="Kafeinarts" class="p-2 rounded-lg border border-borderjp bg-white text-slatejp hover:text-aiiro hover:border-aiiro transition-colors">
-              <i data-lucide="layers" class="w-4 h-4"></i>
+            <a href="https://arifpermana.vercel.app/" target="_blank" rel="noopener noreferrer" title="Webサイト" class="p-2 rounded-lg border border-borderjp bg-white text-slatejp hover:text-aiiro hover:border-aiiro transition-colors">
+              <i data-lucide="globe" class="w-4 h-4"></i>
             </a>
-            <a href="https://wa.me/6285827048266" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="p-2 rounded-lg border border-borderjp bg-white text-slatejp hover:text-aiiro hover:border-aiiro transition-colors">
-              <i data-lucide="message-square" class="w-4 h-4"></i>
+            <a href="https://wa.me/6285817048266" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="p-2 rounded-lg border border-borderjp bg-white text-slatejp hover:text-emerald-600 hover:border-emerald-500 transition-colors">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: CORE COMPETENCIES & TECH STACK -->
-    <section id="skills" class="space-y-4">
-      <div class="flex items-end justify-between">
+    <!-- SECTION 2: TECHNICAL ARCHITECTURE & COMPLEXITY BENTO -->
+    <section id="architecture" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <span class="section-kicker">TECHNICAL STACK</span>
-          <h2 class="text-lg sm:text-xl font-bold text-sumi">技術領域・専門スキル</h2>
+          <span class="section-kicker">SYSTEM ARCHITECTURE & COMPETENCIES</span>
+          <h2 class="text-lg sm:text-xl font-bold text-sumi">技術アーキテクチャおよび専門領域</h2>
         </div>
-        <p class="hidden sm:block text-xs text-slatejp">設計からインフラ構築・UIデザインまで一貫対応</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Frontend -->
-        <div class="bento-card p-5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center mb-3.5">
-            <i data-lucide="layout" class="w-4 h-4"></i>
-          </div>
-          <h3 class="text-sm font-bold text-sumi mb-1.5">フロントエンド開発</h3>
-          <p class="text-xs text-slatejp leading-relaxed mb-4">
-            高い視認性と操作性を備えたSPA・PWAおよび業務管理画面の実装。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-en text-[11px]">
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Vue.js 2/3</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Quasar</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">React / Next.js</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Tailwind CSS</span>
-          </div>
-        </div>
-
-        <!-- Backend -->
-        <div class="bento-card p-5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center mb-3.5">
-            <i data-lucide="server" class="w-4 h-4"></i>
-          </div>
-          <h3 class="text-sm font-bold text-sumi mb-1.5">バックエンド・API設計</h3>
-          <p class="text-xs text-slatejp leading-relaxed mb-4">
-            大規模トランザクション処理、外部決済連携、ハードウェア通信の設計。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-en text-[11px]">
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Laravel / PHP 8</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">CodeIgniter</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Golang</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Node.js</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">C# (RFID)</span>
-          </div>
-        </div>
-
-        <!-- Database & Infra -->
-        <div class="bento-card p-5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center mb-3.5">
-            <i data-lucide="database" class="w-4 h-4"></i>
-          </div>
-          <h3 class="text-sm font-bold text-sumi mb-1.5">データベース・基盤</h3>
-          <p class="text-xs text-slatejp leading-relaxed mb-4">
-            オフライン同期対応のローカルDB設計からLinuxサーバー運用まで対応。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-en text-[11px]">
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">MySQL</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">PostgreSQL</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">SQLite</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Redis</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Linux / S3</span>
-          </div>
-        </div>
-
-        <!-- UI/UX & Mobile -->
-        <div class="bento-card p-5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center mb-3.5">
-            <i data-lucide="pen-tool" class="w-4 h-4"></i>
-          </div>
-          <h3 class="text-sm font-bold text-sumi mb-1.5">UI/UX・マルチプラットフォーム</h3>
-          <p class="text-xs text-slatejp leading-relaxed mb-4">
-            モバイルアプリ開発、デザインシステム構築、プロモーション制作。
-          </p>
-          <div class="flex flex-wrap gap-1.5 font-en text-[11px]">
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Flutter / Dart</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Electron.js</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Adobe Creative</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Midtrans API</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: FEATURED PROJECTS BENTO GRID -->
-    <section id="projects" class="space-y-4">
-      <div class="flex items-end justify-between">
-        <div>
-          <span class="section-kicker">SELECTED WORKS</span>
-          <h2 class="text-lg sm:text-xl font-bold text-sumi">主な開発実績・プロジェクト</h2>
-        </div>
-        <span class="text-xs text-slatejp">商用・業務システム中心</span>
+        <p class="text-xs text-slatejp">クリーンアーキテクチャ・単一コードベース設計・高可用性API基盤</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-        
-        <!-- Project 1: Hospital & Clinic SIMRS (6 cols) -->
-        <article class="bento-card md:col-span-6 p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-aiiro text-[11px] font-medium">医療・ヘルスケア基幹システム</span>
-              <span class="font-mono text-[11px] text-slatejp">SIMRS / Medica-Nexus</span>
+        <!-- Backend & API Engineering -->
+        <div class="bento-card parallax-el md:col-span-4 p-6" data-speed="0.015">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center">
+              <i data-lucide="cpu" class="w-4 h-4"></i>
             </div>
-            <h3 class="text-base font-bold text-sumi mb-2">
-              病院・保健所・クリニック統合情報管理システム
-            </h3>
-            <p class="text-xs text-slatejp leading-relaxed mb-4">
-              病院（RS）、地域保健所（PUSKESMAS）、および各種クリニック向けの診療・受付・電子カルテ・統計ダッシュボードを一元管理するWebシステム。機能改修の仕様策定からフロントエンド・バックエンド実装、変更ドキュメント整備までを担当。
-            </p>
+            <span class="font-mono text-[10px] text-slatejp">BACKEND / CORE</span>
           </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-en text-[11px] mb-4">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Vue.js 2</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Quasar v1</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Laravel 9</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">MySQL</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">ApexCharts</span>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-slatejp">Sintesa Persada Teknologi</span>
-              <span class="text-aiiro font-medium inline-flex items-center gap-1">
-                稼働中システム <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: Kafeinarts SaaS Suite (6 cols) -->
-        <article class="bento-card md:col-span-6 p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-aiiro text-[11px] font-medium">自社SaaSプロダクト群</span>
-              <span class="font-mono text-[11px] text-slatejp">Kafeinarts Suite</span>
-            </div>
-            <h3 class="text-base font-bold text-sumi mb-2">
-              Kafeinarts モジュラー型 POS・LMS・業務支援プラットフォーム
-            </h3>
-            <p class="text-xs text-slatejp leading-relaxed mb-4">
-              中小企業・店舗向けに設計したオフライン動作（PWA）対応の35テーブル構成POSレジシステム「Kafeinarts POS」および学習管理システム「Kafeinarts Classroom」を開発。通信環境が不安定な現場でも安定稼働するローカルファースト設計を採用。
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-en text-[11px] mb-4">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Laravel</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Vue 3</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">PWA / Offline</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Midtrans</span>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-slatejp">Kafeinarts Interactive</span>
-              <a href="https://kafeinarts.web.id" target="_blank" rel="noopener noreferrer" class="text-aiiro hover:underline font-medium inline-flex items-center gap-1">
-                サービスサイト <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: Marathon RFID System (4 cols) -->
-        <article class="bento-card md:col-span-4 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi text-[11px] font-medium">イベント・計測システム</span>
-            </div>
-            <h3 class="text-sm font-bold text-sumi mb-2">
-              マラソン大会エントリー・RFID記録計測システム
-            </h3>
-            <p class="text-xs text-slatejp leading-relaxed mb-4">
-              大会参加登録、レースパック配布管理、C#によるRFIDゼッケン（BIB）自動読み取り連携、リアルタイム完走タイム公開Webサイトを一貫構築。
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-en text-[11px] mb-3">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Laravel 13</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">CodeIgniter 3</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">C# RFID</span>
-            </div>
-            <div class="pt-2.5 border-t border-slate-100 text-[11px] text-slatejp">
-              Sadaraga プロジェクト
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: E-Rekap & Cashy (4 cols) -->
-        <article class="bento-card md:col-span-4 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi text-[11px] font-medium">業務効率化・会計アプリ</span>
-            </div>
-            <h3 class="text-sm font-bold text-sumi mb-2">
-              E-Rekap データ集計 ＆ Cashy 財務管理ツール
-            </h3>
-            <p class="text-xs text-slatejp leading-relaxed mb-4">
-              現場の集計業務を自動化するWebアプリケーション「E-Rekap」および直感的な出納・キャッシュフロー管理ツール「Cashy」を設計・公開。
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-en text-[11px] mb-3">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">JavaScript</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Tailwind CSS</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Vercel</span>
-            </div>
-            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-              <a href="https://e-rekap.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-aiiro hover:underline inline-flex items-center gap-0.5">
-                E-Rekap <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-              <a href="https://cashy-pied.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-aiiro hover:underline inline-flex items-center gap-0.5">
-                Cashy <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 5: RajinKerja & Community Digitalization (4 cols) -->
-        <article class="bento-card md:col-span-4 p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi text-[11px] font-medium">勤怠・地域DXプラットフォーム</span>
-            </div>
-            <h3 class="text-sm font-bold text-sumi mb-2">
-              RajinKerja 勤怠管理 ＆ 地域組織DXシステム
-            </h3>
-            <p class="text-xs text-slatejp leading-relaxed mb-4">
-              シンプルで高速な勤怠・業務記録アプリ「RajinKerja」や、自動車・二輪販売カタログ、地域青年団（Karang Taruna）の運営管理システムを展開。
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-en text-[11px] mb-3">
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">Fullstack Web</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">UI/UX</span>
-              <span class="px-2 py-0.5 rounded bg-slate-100 text-slatejp">REST API</span>
-            </div>
-            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-              <a href="https://rajinkerja.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-aiiro hover:underline inline-flex items-center gap-0.5">
-                RajinKerja <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-              <a href="https://17anbojonglio.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-aiiro hover:underline inline-flex items-center gap-0.5">
-                地域イベント <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-              </a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SECTION 4: CAREER TIMELINE & CERTIFICATIONS BENTO -->
-    <section id="career" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-      
-      <!-- Career History (7 cols) -->
-      <div class="bento-card lg:col-span-7 p-6 sm:p-7">
-        <div class="mb-5">
-          <span class="section-kicker">CAREER HISTORY</span>
-          <h2 class="text-lg font-bold text-sumi">職務経歴</h2>
-        </div>
-
-        <div class="relative pl-5 border-l-2 border-slate-200 space-y-6">
-          
-          <!-- Role 1 -->
-          <div class="relative">
-            <span class="w-3 h-3 rounded-full bg-aiiro ring-4 ring-blue-50 absolute -left-[27px] top-1"></span>
-            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-              <h3 class="text-sm font-bold text-sumi">Sintesa Persada Teknologi</h3>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 text-aiiro">現在在籍中</span>
-            </div>
-            <div class="text-xs font-medium text-aiiro mb-2">フルスタック・Webエンジニア</div>
-            <p class="text-xs text-slatejp leading-relaxed">
-              病院・保健所（PUSKESMAS）・クリニック向け基幹アプリケーションシステムの管理・保守、関連Webサイトの新規開発、およびシステム機能改修に関する技術ドキュメントの作成を担当。
-            </p>
-          </div>
-
-          <!-- Role 2 -->
-          <div class="relative">
-            <span class="w-3 h-3 rounded-full bg-sumi ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
-            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-              <h3 class="text-sm font-bold text-sumi">Kafeinarts（カフェインアーツ）</h3>
-              <span class="font-mono text-[11px] text-slatejp">2023年 – 現在</span>
-            </div>
-            <div class="text-xs font-medium text-aiiro mb-2">創業者 / SPV フルスタック・ソフトウェアエンジニア</div>
-            <p class="text-xs text-slatejp leading-relaxed">
-              SaaSビジネスキット（POS、LMS、CMS、ERP、SIMRS）の企画・アーキテクチャ設計・開発チーム統括を推進。企業の業務デジタル化に向けたカスタムシステム導入を支援。
-            </p>
-          </div>
-
-          <!-- Role 3 -->
-          <div class="relative">
-            <span class="w-3 h-3 rounded-full bg-slate-400 ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
-            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-              <h3 class="text-sm font-bold text-sumi">Sadaraga（ITベンダー）</h3>
-              <span class="font-mono text-[11px] text-slatejp">プロジェクト参画</span>
-            </div>
-            <div class="text-xs font-medium text-aiiro mb-2">Webエンジニア</div>
-            <p class="text-xs text-slatejp leading-relaxed">
-              Laravel 13およびCodeIgniter 3を用いたスポーツイベント登録システム・リザルト集計基盤の構築、ならびにTailwind CSS 3による公式ランディングページ開発を担当。
-            </p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Certifications & Organizational Leadership (5 cols) -->
-      <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
-        
-        <!-- Organizations -->
-        <div class="bento-card p-6">
-          <span class="section-kicker">LEADERSHIP & COMMUNITY</span>
-          <h2 class="text-base font-bold text-sumi mb-4">コミュニティ活動・役職</h2>
-          
-          <ul class="space-y-3 text-xs">
-            <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="flex items-center justify-between font-bold text-sumi mb-0.5">
-                <span>Belajar Bareng 開発者コミュニティ</span>
-                <span class="text-[11px] text-aiiro font-medium">技術アーキテクト</span>
-              </div>
-              <p class="text-slatejp text-[11px]">エンジニア育成カリキュラムの技術設計および教材執筆・監修。</p>
-            </li>
-            <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="flex items-center justify-between font-bold text-sumi mb-0.5">
-                <span>Karang Taruna UNIT 28 Bojong Lio</span>
-                <span class="text-[11px] text-aiiro font-medium">代表（Ketua）</span>
-              </div>
-              <p class="text-slatejp text-[11px]">地域青年組織の運営統括、地域イベント企画、および管理業務のデジタル化を推進。</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Certifications -->
-        <div class="bento-card p-6 flex-1">
-          <span class="section-kicker">CERTIFICATIONS</span>
-          <h2 class="text-base font-bold text-sumi mb-3.5">保有資格・認定証</h2>
-          
-          <ul class="space-y-2.5 text-xs">
-            <li class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
-              <span class="font-medium text-sumi">JavaScript Course Contributor (ID)</span>
-              <span class="font-mono text-[11px] text-slatejp shrink-0">2025年04月</span>
-            </li>
-            <li class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
-              <span class="font-medium text-sumi">Golang Course Contributor (ID)</span>
-              <span class="font-mono text-[11px] text-slatejp shrink-0">2025年03月</span>
-            </li>
-            <li class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
-              <span class="font-medium text-sumi">Flutter Course Contributor (ID)</span>
-              <span class="font-mono text-[11px] text-slatejp shrink-0">2024年12月</span>
-            </li>
-            <li class="flex items-start justify-between gap-2 pb-2 border-b border-slate-100">
-              <span class="font-medium text-sumi">JavaScript Algorithms & Data Structures (US)</span>
-              <span class="font-mono text-[11px] text-slatejp shrink-0">2024年07月</span>
-            </li>
-            <li class="flex items-start justify-between gap-2">
-              <span class="font-medium text-sumi">Responsive Web Design Certification (US)</span>
-              <span class="font-mono text-[11px] text-slatejp shrink-0">2024年07月</span>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECTION 5: CONTACT BENTO -->
-    <section id="contact" class="bento-card p-6 sm:p-8 bg-gradient-to-br from-white via-white to-blue-50/40">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7">
-          <span class="section-kicker">CONTACT & INQUIRIES</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-sumi mt-1 mb-3">
-            お仕事のご相談・お問い合わせ
-          </h2>
-          <p class="text-xs sm:text-sm text-slatejp leading-relaxed">
-            Webシステム開発、SaaS構築、業務効率化ツールの導入、またはフルタイム・業務委託での採用に関するご相談など、どうぞお気軽にお問い合わせください。内容を確認のうえ、速やかにご返信いたします。
+          <h3 class="text-sm font-bold text-sumi mb-2">バックエンド設計・API基盤構築</h3>
+          <p class="text-xs text-slatejp leading-relaxed mb-4">
+            MVCおよびオブジェクト指向設計（OOP）に基づき、複雑な業務ドメインを整理したRESTful APIを設計。認証認可制御、トランザクション整合性の担保、ハードウェア（RFIDリーダー）とのリアルタイム通信連携まで実装可能です。
           </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Laravel (REST API)</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">PHP 8</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">C# (RFID制御)</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">MVC / OOP</span>
+          </div>
         </div>
 
-        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
-          <a href="https://wa.me/6285827048266" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-aiiro text-white text-xs font-medium hover:bg-aiiroDark transition-colors">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="phone" class="w-4 h-4"></i>
-              WhatsApp で直接連絡する
-            </span>
-            <span class="font-mono text-[11px] opacity-90">+62 858-2704-8266</span>
-          </a>
+        <!-- Frontend & Single Codebase UI -->
+        <div class="bento-card parallax-el md:col-span-4 p-6" data-speed="-0.015">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center">
+              <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
+            </div>
+            <span class="font-mono text-[10px] text-slatejp">FRONTEND / PWA</span>
+          </div>
+          <h3 class="text-sm font-bold text-sumi mb-2">単一コードベースUI・SPA / PWA実装</h3>
+          <p class="text-xs text-slatejp leading-relaxed mb-4">
+            Vue.jsおよびQuasar Frameworkを活用し、デスクトップ業務端末とモバイル端末の双方に最適化されたUIを単一コードベースで構築。PWA（Progressive Web Apps）技術によるオフライン耐性と高速な画面遷移を実現します。
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Vue.js</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Quasar Framework</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">JavaScript (ES6+)</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">PWA / Responsive</span>
+          </div>
+        </div>
 
-          <button id="copyHandleBtn" type="button" onclick="copyText('itsmebroarif')" class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-white border border-borderjp text-sumi text-xs font-medium hover:border-aiiro hover:text-aiiro transition-colors cursor-pointer">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="copy" class="w-4 h-4 text-aiiro"></i>
-              <span id="copyBtnLabel">ID（itsmebroarif）をコピー</span>
-            </span>
-            <span class="font-mono text-[11px] text-slatejp">GitHub / SNS</span>
+        <!-- Integration, Mentorship & Global Delivery -->
+        <div class="bento-card parallax-el md:col-span-4 p-6" data-speed="0.015">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-50 text-aiiro flex items-center justify-center">
+              <i data-lucide="git-merge" class="w-4 h-4"></i>
+            </div>
+            <span class="font-mono text-[10px] text-slatejp">INTEGRATION / QA</span>
+          </div>
+          <h3 class="text-sm font-bold text-sumi mb-2">外部基盤連携・技術指導・品質保守</h3>
+          <p class="text-xs text-slatejp leading-relaxed mb-4">
+            EC決済基盤やWhatsAppビジネスAPI連携による顧客導線自動化をはじめ、既存システムのボトルネック解析・デバッグ保守を実施。また技術メンター・講師としてエンジニア育成カリキュラムの設計・指導実績を有します。
+          </p>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">API連携統合</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">保守・デバッグ</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">技術教育・講演</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DETAILED CASE STUDIES & PROJECTS BENTO -->
+    <section id="projects" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="section-kicker">ENTERPRISE & GLOBAL CASE STUDIES</span>
+          <h2 class="text-lg sm:text-xl font-bold text-sumi">主要開発プロジェクト詳細</h2>
+        </div>
+        <span class="text-xs text-slatejp">医療基幹・日本／韓国向けLMS・大規模イベント計測</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+
+        <!-- Case 1: SIMRS (7 cols) -->
+        <article class="bento-card md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-aiiro border border-blue-100 text-[11px] font-bold">
+                基幹医療情報システム（SIMRS）
+              </span>
+              <span class="font-mono text-[11px] text-slatejp">2025年 〜 2026年 | PT. Sintasi Persada Teknologi</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-sumi mb-2.5">
+              統合型病院情報管理システム（SIMRS）・地域保健医療モジュール群
+            </h3>
+            <p class="text-xs text-slatejp leading-relaxed mb-4">
+              総合病院・クリニック・地域保健センター・地域衛生研究所（Labkesda）および個人開業医向けの業務プロセスを包括する統合情報システムを構築。患者受付から外来診療、入院病棟管理、調剤薬局、臨床検査室、医事会計、経営レポーティングまでをシームレスに連動させています。
+            </p>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-sumi space-y-1 mb-4">
+              <div class="font-bold text-[11px] text-aiiro">アーキテクチャ上の技術的特徴：</div>
+              <p class="text-slatejp text-[11px] leading-relaxed">
+                Laravelによる堅牢なREST APIバックエンドと、Vue.js + Quasarによる単一コードベースフロントエンドを採用。デスクトップ端末とモバイル端末の双方へ同時展開できるクロスプラットフォーム設計を実現しました。
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Laravel REST API</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Vue.js</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Quasar Framework</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">単一コードベース設計</span>
+          </div>
+        </article>
+
+        <!-- Case 2: Japan & Korea Cross-Border LMS (5 cols) -->
+        <article class="bento-card md:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-bold">
+                日本・韓国クライアント案件
+              </span>
+              <span class="font-mono text-[11px] text-slatejp">2025年</span>
+            </div>
+            <h3 class="text-base font-bold text-sumi mb-2.5">
+              越境型学習管理システム（LMS）および技術コミュニティ基盤
+            </h3>
+            <ul class="space-y-3 text-xs text-slatejp leading-relaxed mb-4">
+              <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-sumi mb-0.5">Konpyūtā no himitsu（日本案件 / Laravel）</div>
+                <p class="text-[11px]">コンピュータ講座向けLMS（講座紹介・教材配信・問い合わせ管理）を開発。受講生相談用のWhatsAppダイレクト連携機能およびカリキュラム教材制作を担当。</p>
+              </li>
+              <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-sumi mb-0.5">Hangang Solution（韓国案件 / Vue.js）</div>
+                <p class="text-[11px]">ゲーム開発者向け学習プラットフォームおよび専門フォーラムを構築。コンソール・モバイル向けゲーム開発に最適な要件仕様の分析とUI設計を実施。</p>
+              </li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Laravel</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Vue.js</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">LMS設計</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">WhatsApp API連携</span>
+          </div>
+        </article>
+
+        <!-- Case 3: Marathon EMS & C# RFID (4 cols) -->
+        <article class="bento-card md:col-span-4 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi text-[11px] font-bold">競技計測・RFIDシステム</span>
+              <span class="font-mono text-[11px] text-slatejp">2025年</span>
+            </div>
+            <h3 class="text-sm font-bold text-sumi mb-2">
+              マラソン大会運営基盤「EMS」＆ C# BIBチェックシステム
+            </h3>
+            <p class="text-xs text-slatejp leading-relaxed mb-4">
+              Sadaraga社にて大会エントリー管理、参加者データベース、リアルタイム競技結果公開Webサイトを構築。さらに会場ゲートでの迅速な通過認証を行うため、C#によるRFIDゼッケン（BIB）自動照合システムを開発しました。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Fullstack Web</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">C# RFID</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">EMS</span>
+          </div>
+        </article>
+
+        <!-- Case 4: VTuber E-Commerce & Brand Platforms (4 cols) -->
+        <article class="bento-card md:col-span-4 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi text-[11px] font-bold">EC基盤・デジタルコマース</span>
+              <span class="font-mono text-[11px] text-slatejp">2025年〜2026年</span>
+            </div>
+            <h3 class="text-sm font-bold text-sumi mb-2">
+              VTuberアセット販売EC「Ayasylfiette」＆ 企業サイト群
+            </h3>
+            <p class="text-xs text-slatejp leading-relaxed mb-4">
+              VTuber向けデジタルアセット販売ECサイトにおいて商品・決済・注文管理をEC基盤と統合し、顧客相談から直接受注までを完結するWhatsApp連携を実装。ほかヤマハ正規取扱店サイト（Amie Jaya Motor）等を構築。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">E-Commerce</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">決済・注文連携</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">SEO / 広告導線</span>
+          </div>
+        </article>
+
+        <!-- Case 5: Publishing & Enterprise APIs (4 cols) -->
+        <article class="bento-card md:col-span-4 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi text-[11px] font-bold">出版・法人向けAPI基盤</span>
+              <span class="font-mono text-[11px] text-slatejp">2021年〜2024年</span>
+            </div>
+            <h3 class="text-sm font-bold text-sumi mb-2">
+              出版業務システム（Guepedia）・法人向けREST API群
+            </h3>
+            <p class="text-xs text-slatejp leading-relaxed mb-4">
+              Guepedia社でのLaravel + Vue.jsによる出版情報システム開発をはじめ、PT. Spero Mahakarya NusantaraおよびHallotrans社にて社内・顧客向け業務システムのREST API設計、フロントエンド統合、保守改善を遂行。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Laravel + Blade</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">Vue.js</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-sumi">REST API</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: FULL CAREER CHRONOLOGY & EDUCATION BENTO -->
+    <section id="career" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Complete Career Timeline (8 cols) -->
+      <div class="bento-card lg:col-span-8 p-6 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="section-kicker">CHRONOLOGICAL CAREER</span>
+            <h2 class="text-lg font-bold text-sumi">職務経歴一覧（2021年 〜 2026年）</h2>
+          </div>
+          <button type="button" onclick="openRirekisho()" class="text-xs text-aiiro hover:underline font-medium cursor-pointer">
+            履歴書形式で表示 →
           </button>
         </div>
+
+        <div class="relative pl-5 border-l-2 border-slate-200 space-y-5 text-xs">
+          
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-aiiro ring-4 ring-blue-50 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Ayasylfiette — Web Developer</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 text-aiiro">2026年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">VTuberアセット販売Eコマースサイトを構築。商品・決済・注文をECプラットフォームと連携し、顧客向けの相談・直接注文に対応するWhatsApp連携を統合。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-aiiro ring-4 ring-blue-50 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">PT. Sintasi Persada Teknologi — Fullstack Software Engineer</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 text-aiiro">2025年 〜 2026年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">SIMRS（病院情報管理システム：受付、外来、入院、薬局、検査室、会計、レポーティング）を開発。クリニック／保健センター向けSIMRS、Labkesda、個人開業医向けモジュールも担当。Laravel（REST API）＋Vue.js + Quasarで1コードベース開発。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-sumi ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Sadaraga — Fullstack Web Engineer</span>
+              <span class="font-mono text-[11px] text-slatejp">2025年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">マラソン登録プラットフォーム「EMS（Event Management System）」を開発。参加者データの管理、結果の公開表示に加え、C#による会場ゲートでのBIBチェックシステムを構築。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-sumi ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Konpyūtā no himitsu（日本） — Laravel Developer</span>
+              <span class="font-mono text-[11px] text-slatejp">2025年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">コンピュータ講座向けLMS（講座紹介、教材、問い合わせ）を開発。受講生の相談に対応するWhatsAppへのダイレクトチャット機能を実装し、コンピュータ教材の作成にも参加。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-sumi ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Hangang Solution（韓国） — Vue.js Developer</span>
+              <span class="font-mono text-[11px] text-slatejp">2025年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">韓国のゲーム開発者を対象とした学習プラットフォーム（LMS）およびディスカッション・フォーラムサイトを構築。コンソール／モバイル向けゲームの理想的な仕様を分析。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-slate-400 ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Amie Jaya Motor / Young On Top / Warkop Galaxy Jati Asri</span>
+              <span class="font-mono text-[11px] text-slatejp">2025年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">ヤマハ正規販売店サイト制作、デジタル広告キャンペーンLP制作および登壇講演、店舗向けWebサイト構築・検索最適化を実施。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-slate-400 ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Hallotrans / Rumah Coding / Kafeinarts Studio</span>
+              <span class="font-mono text-[11px] text-slatejp">2024年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">Laravel + Blade社内業務システム開発・保守、およびLaravel・Vue.js・フロントエンド開発の専門メンター・トレーナーとして実務ケーススタディを指導。</p>
+          </div>
+
+          <div class="relative">
+            <span class="w-3 h-3 rounded-full bg-slate-400 ring-4 ring-slate-100 absolute -left-[27px] top-1"></span>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-bold text-sumi text-sm">Guepedia / PT. Spero Mahakarya Nusantara / Medium</span>
+              <span class="font-mono text-[11px] text-slatejp">2021年 〜 2023年</span>
+            </div>
+            <p class="text-slatejp mt-1 leading-relaxed">出版情報システム（Laravel + Vue.js）の開発・保守、各種業務アプリケーション向けREST API設計・統合、ならびに技術解説記事の執筆・公開に従事。</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Education, Certifications & Motivation (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-5">
+        
+        <!-- Education -->
+        <div class="bento-card p-6">
+          <span class="section-kicker">EDUCATION & CREDENTIALS</span>
+          <h2 class="text-base font-bold text-sumi mb-4">学歴・修了資格</h2>
+          <ul class="space-y-3 text-xs">
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-mono text-[11px] text-aiiro font-semibold">2022年 〜 2024年修了</div>
+              <div class="font-bold text-sumi mt-0.5">freeCodeCamp（米国サンフランシスコ）</div>
+              <p class="text-slatejp text-[11px] mt-1">Responsive Web Design / JavaScript Algorithms and Data Structures 修了。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-mono text-[11px] text-slatejp font-semibold">2019年 卒業</div>
+              <div class="font-bold text-sumi mt-0.5">SMK Taruna Bhakti Depok（ソフトウェア工学専攻）</div>
+              <p class="text-slatejp text-[11px] mt-1">Laravel・Vue.jsによるWebシステム開発およびPWA技術を専攻。</p>
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-mono text-[11px] text-slatejp font-semibold">2016年 卒業</div>
+              <div class="font-bold text-sumi mt-0.5">SMP Yapemri Depok</div>
+              <p class="text-slatejp text-[11px] mt-1">コンピュータ・ネットワークおよびHTML/CSS基礎を独学で習得。</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Self-Promotion Card -->
+        <div class="bento-card p-6 flex-1 flex flex-col justify-between bg-gradient-to-b from-white to-blue-50/40">
+          <div>
+            <span class="section-kicker">EXECUTIVE SUMMARY</span>
+            <h2 class="text-base font-bold text-sumi mb-3">自己PR・開発姿勢</h2>
+            <p class="text-xs text-slatejp leading-relaxed">
+              要件の正確な把握から設計・実装・保守運用までを一貫して完遂する責任感と、現場の課題に即したアーキテクチャ選定力を強みとしております。技術指導・メンター経験を通じて培った明確なコミュニケーション能力を活かし、日本企業・グローバル開発チームの一員として事業成長に貢献いたします。
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/70">
+            <button type="button" onclick="openRirekisho()" class="w-full py-2.5 px-4 rounded-xl bg-sumi text-white text-xs font-bold hover:bg-aiiro transition-colors flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              履歴書（全項目）を確認・PDF保存
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: FORM TO WHATSAPP & DIRECT INQUIRY BENTO -->
+    <section id="contact" class="bento-card p-6 sm:p-8 bg-gradient-to-br from-white via-white to-blue-50/50">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Info (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="section-kicker">DIRECT CONTACT & WHATSAPP</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-sumi mt-1 mb-3">
+              採用・開発案件のご相談フォーム
+            </h2>
+            <p class="text-xs sm:text-sm text-slatejp leading-relaxed">
+              右記フォームにご入力のうえ送信ボタンを押していただくと、入力内容が自動整形され、<strong class="text-sumi font-semibold">WhatsApp（+62 858-1704-8266）</strong>のダイレクトメッセージ画面へ直接遷移いたします。面談のご依頼やシステム開発のお見積りなど、お気軽にご連絡ください。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slatejp">直通携帯電話（WhatsApp）</span>
+              <span class="font-mono font-bold text-aiiro">+62 858-1704-8266</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slatejp">サブ電話番号</span>
+              <span class="font-mono text-sumi">+62 8953-4322-6354</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slatejp">メールアドレス</span>
+              <span class="font-mono text-sumi">codewitharif01@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" onclick="copyText('codewitharif01@gmail.com', 'メールアドレス')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-borderjp text-sumi text-xs font-medium hover:border-aiiro hover:text-aiiro transition-colors cursor-pointer">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-aiiro"></i>
+              メールアドレスをコピー
+            </button>
+            <button type="button" onclick="copyText('+62 858-1704-8266', '電話番号')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-borderjp text-sumi text-xs font-medium hover:border-aiiro hover:text-aiiro transition-colors cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-aiiro"></i>
+              電話番号をコピー
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Form to WhatsApp (7 cols) -->
+        <form id="whatsappForm" onsubmit="sendToWhatsApp(event)" class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="waName" class="block text-xs font-bold text-sumi mb-1.5">
+                お名前・ご担当者様名 <span class="text-red-500">*</span>
+              </label>
+              <input type="text" id="waName" required placeholder="例：山田 太郎" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-sumi focus:outline-none focus:border-aiiro focus:ring-2 focus:ring-aiiro/15">
+            </div>
+            <div>
+              <label for="waCompany" class="block text-xs font-bold text-sumi mb-1.5">
+                貴社名・ご所属組織
+              </label>
+              <input type="text" id="waCompany" placeholder="例：株式会社サンプルテクノロジー" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-sumi focus:outline-none focus:border-aiiro focus:ring-2 focus:ring-aiiro/15">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="waCategory" class="block text-xs font-bold text-sumi mb-1.5">
+                お問い合わせ種別 <span class="text-red-500">*</span>
+              </label>
+              <select id="waCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-sumi bg-white focus:outline-none focus:border-aiiro focus:ring-2 focus:ring-aiiro/15">
+                <option value="採用・カジュアル面談のご相談">採用・カジュアル面談のご相談</option>
+                <option value="新規Webシステム・SaaS開発のご依頼">新規Webシステム・SaaS開発のご依頼</option>
+                <option value="既存システム改修・API連携のご相談">既存システム改修・API連携のご相談</option>
+                <option value="業務委託・リモート開発パートナー提携">業務委託・リモート開発パートナー提携</option>
+                <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+              </select>
+            </div>
+            <div>
+              <label for="waEmail" class="block text-xs font-bold text-sumi mb-1.5">
+                ご返信用メールアドレス
+              </label>
+              <input type="email" id="waEmail" placeholder="example@company.co.jp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-sumi focus:outline-none focus:border-aiiro focus:ring-2 focus:ring-aiiro/15">
+            </div>
+          </div>
+
+          <div>
+            <label for="waMessage" class="block text-xs font-bold text-sumi mb-1.5">
+              ご相談内容・メッセージ詳細 <span class="text-red-500">*</span>
+            </label>
+            <textarea id="waMessage" rows="4" required placeholder="プロジェクトの概要、希望スケジュール、または面談候補日時などをご記入ください。" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-sumi leading-relaxed focus:outline-none focus:border-aiiro focus:ring-2 focus:ring-aiiro/15"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            入力内容を WhatsApp（+62 858-1704-8266）へ送信する
+          </button>
+        </form>
+
       </div>
     </section>
 
   </main>
 
-  <!-- Formal Footer -->
-  <footer class="border-t border-borderjp bg-white mt-12">
+  <!-- Formal Japanese Footer -->
+  <footer class="relative z-10 border-t border-borderjp bg-white/90 backdrop-blur-md mt-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slatejp">
       <div>
-        &copy; 2026 アリフ・ペルマナ・プトゥラスリャナ (Arif Permana Putrasuryana). All Rights Reserved.
+        &copy; 2026 アリフ・ペルマナ・プトラ・スリャナ（Arif Permana Putrasuryana）. All Rights Reserved.
       </div>
       <div class="flex items-center gap-5">
-        <a href="https://arifpermana.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-aiiro transition-colors">Portfolio</a>
-        <a href="https://kafeinarts.web.id" target="_blank" rel="noopener noreferrer" class="hover:text-aiiro transition-colors">Kafeinarts</a>
+        <button type="button" onclick="openRirekisho()" class="hover:text-aiiro transition-colors cursor-pointer">JIS履歴書プレビュー</button>
+        <a href="https://arifpermana.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-aiiro transition-colors">公式Web</a>
         <a href="https://github.com/itsmebroarif" target="_blank" rel="noopener noreferrer" class="hover:text-aiiro transition-colors">GitHub</a>
       </div>
     </div>
   </footer>
 
+  <!-- MODAL: JIS A4 RIREKISHO (履歴書) FULL PREVIEW & PRINT -->
+  <div id="rirekishoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
+    <div class="bg-slate-100 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
+      
+      <!-- Modal Toolbar -->
+      <div class="no-print bg-sumi text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 text-sora"></i>
+          <span class="text-xs sm:text-sm font-bold">JIS標準規格 履歴書プレビュー — Arif Permana Putrasuryana</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-aiiro hover:bg-aiiroDark text-white text-xs font-bold transition-colors cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            印刷 / PDFとして保存
+          </button>
+          <button type="button" onclick="closeRirekisho()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs transition-colors cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            閉じる
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Paper Body -->
+      <div class="p-3 sm:p-6 overflow-y-auto flex-1">
+        <div id="rirekisho-printable" class="rirekisho-paper max-w-[210mm] mx-auto p-5 sm:p-8 shadow-md border border-slate-300">
+          
+          <h1 class="r-title">履歴書</h1>
+          <div class="flex justify-between text-[9.5pt] mb-1.5 mt-1">
+            <span>希望職種：Fullstack Software Engineer / Web Developer</span>
+            <span>2026年12月15日 現在</span>
+          </div>
+
+          <table>
+            <tr>
+              <td style="width:18%" class="r-label">フリガナ</td>
+              <td colspan="3" style="font-size:9pt;letter-spacing:.5pt;">アリフ・ペルマナ・プトラ・スリャナ</td>
+              <td rowspan="4" style="width:32mm;padding:2px;border:none;vertical-align:middle;text-align:center;">
+                <img src="image_e2aa7b.png" alt="Arif Permana Putrasuryana" style="width:28mm;height:37mm;object-fit:cover;display:block;border:1.5px solid #333;margin:0 auto;">
+              </td>
+            </tr>
+            <tr>
+              <td class="r-label">氏 名</td>
+              <td colspan="3" style="font-size:14pt;font-weight:700;letter-spacing:0.5pt;">Arif Permana Putrasuryana</td>
+            </tr>
+            <tr>
+              <td class="r-label">生年月日</td>
+              <td style="width:34%">2003年12月18日生 （満22歳）</td>
+              <td class="r-label" style="width:12%">性別</td>
+              <td style="width:18%">男</td>
+            </tr>
+            <tr>
+              <td class="r-label">国籍</td>
+              <td colspan="3">インドネシア</td>
+            </tr>
+            <tr>
+              <td class="r-label">現住所<br><span style="font-size:7pt;color:#555;">フリガナ</span></td>
+              <td colspan="4">
+                <span style="font-size:8.5pt;">ジャワバラット州デポック市</span><br>
+                〒16415 インドネシア共和国 西ジャワ州 デポック市<br>
+                <span style="font-size:7.5pt;color:#555;">Depok, West Java, Indonesia</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="r-label">電話番号</td>
+              <td colspan="2">+62 8953-4322-6354</td>
+              <td class="r-label">携帯電話</td>
+              <td>+62 858-1704-8266</td>
+            </tr>
+            <tr>
+              <td class="r-label">メールアドレス</td>
+              <td colspan="4">codewitharif01@gmail.com</td>
+            </tr>
+            <tr>
+              <td class="r-label">連絡先<br><span style="font-size:7pt;color:#555;">フリガナ</span></td>
+              <td colspan="4">
+                <span style="font-size:8.5pt;">ジャワバラット州デポック市</span><br>
+                〒16415 西ジャワ州 デポック市 電話：+62 858-1704-8266<br>
+                <span style="font-size:7.5pt;color:#555;">現住所と同じ</span>
+              </td>
+            </tr>
+          </table>
+
+          <div class="r-sec">学 歴</div>
+          <table style="border-top:none">
+            <tr>
+              <td style="width:22mm;text-align:center;white-space:nowrap;">2016年</td>
+              <td><strong>SMP Yapemri Depok</strong> 卒業<p style="margin:2px 0 0 10px;font-size:8.3pt;">人格形成に注力し、コンピュータとネットワークを独学で学習。HTML / CSS の基礎を学ぶ。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2019年</td>
+              <td><strong>SMK Taruna Bhakti Depok</strong> ソフトウェア工学専攻 卒業<p style="margin:2px 0 0 10px;font-size:8.3pt;">Laravel および Vue.js を用いたWebサイト・アプリケーション開発を専攻。PWA技術を学習。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2022年</td>
+              <td><strong>freeCodeCamp</strong>（米国サンフランシスコ）Web Developer Bootcamp 入学</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2024年</td>
+              <td><strong>freeCodeCamp</strong> 修了<p style="margin:2px 0 0 10px;font-size:8.3pt;">レスポンシブWebデザイン、JavaScript アルゴリズムとデータ構造を中心に学習。</p></td>
+            </tr>
+          </table>
+
+          <div class="r-sec">職 歴</div>
+          <table style="border-top:none">
+            <tr>
+              <td style="width:22mm;text-align:center;white-space:nowrap;">2021年</td>
+              <td><strong>Guepedia（インドネシア）</strong> Fullstack Web Developer<p style="margin:2px 0 0 10px;font-size:8.3pt;">出版向け情報システム＆Webサイトを Laravel + Vue.js で開発・保守。新機能の企画・設計、技術的問題の解決およびデバッグに対応。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2022年</td>
+              <td><strong>PT. Spero Mahakarya Nusantara</strong> Backend Web Developer<p style="margin:2px 0 0 10px;font-size:8.3pt;">社内および顧客向け各種アプリケーションの REST API を開発・保守。フロントエンドチームと連携してAPIを統合し、既存システムの保守・改善を実施。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2023年</td>
+              <td><strong>Medium</strong> テックブロガー<p style="margin:2px 0 0 10px;font-size:8.3pt;">技術の動向に関する記事を執筆・公開。初心者にも分かりやすいコンピュータ教育コンテンツを提供し、ハードウェア／ソフトウェア教育のレビューを実施。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2024年</td>
+              <td><strong>Hallotrans</strong> Remote Laravel Developer<p style="margin:2px 0 0 10px;font-size:8.3pt;">Laravel + Blade テンプレートによる社内業務システムを開発・保守。リモートチームと連携し、技術的問題の解決およびデバッグに対応。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2024年</td>
+              <td><strong>Rumah Coding</strong> Expert Laravel Mentor<p style="margin:2px 0 0 10px;font-size:8.3pt;">Bladeテンプレートの基礎から、CRUD・認証の基礎的な事例、MVCおよびOOPの考え方までをケーススタディを通じて指導。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2024年</td>
+              <td><strong>Kafeinarts Studio</strong> Front-End Trainer<p style="margin:2px 0 0 10px;font-size:8.3pt;">HTML / CSS / JavaScript の基礎から、Vue.js および Bootstrap CSS 等のフレームワーク、ポートフォリオサイト制作までを指導。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年</td>
+              <td><strong>Hangang Solution（韓国）</strong> Vue.js Developer<p style="margin:2px 0 0 10px;font-size:8.3pt;">韓国のゲーム開発者を対象とした学習プラットフォーム（LMS）およびディスカッション・フォーラムサイトを構築。コンソール／モバイル向けゲームの理想的な仕様を分析。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年</td>
+              <td><strong>Amie Jaya Motor</strong> Website Builder<p style="margin:2px 0 0 10px;font-size:8.3pt;">Yamaha公式サイトと連携するモーターサイクル販売店の会社紹介サイトを制作。取り扱いモデルの紹介と、販売店にとって理想的な仕様を分析。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年</td>
+              <td><strong>Young On Top</strong> Digital Speaker<p style="margin:2px 0 0 10px;font-size:8.3pt;">デジタル広告キャンペーン向けランディングページ（静的サイト）を制作。デジタル広告に関する講演・発表を行い、製品のターゲット市場を分析。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年</td>
+              <td><strong>Konpyūtā no himitsu（日本）</strong> Laravel Developer<p style="margin:2px 0 0 10px;font-size:8.3pt;">コンピュータ講座向けLMS（講座紹介、教材、問い合わせ）を開発。受講生の相談に対応するWhatsAppへのダイレクトチャット機能を実装し、コンピュータ教材の作成にも参加。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年</td>
+              <td><strong>Warkop Galaxy Jati Asri</strong> Web Builder<p style="margin:2px 0 0 10px;font-size:8.3pt;">ワルコップ（コーヒーショップ）向けプロフィールサイトを制作。Web広告により周辺地域の顧客への訴求と、Google検索結果への表示設定（アクセス・公開設定）に対応。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年</td>
+              <td><strong>Sadaraga</strong> Fullstack Web Engineer<p style="margin:2px 0 0 10px;font-size:8.3pt;">マラソン登録プラットフォーム「EMS（Event Management System）」を開発。参加者データの管理、結果の公開表示に加え、C#による会場ゲートでのBIBチェックシステムを構築。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2025年<br>〜 2026年</td>
+              <td><strong>PT. Sintasi Persada Teknologi</strong> Fullstack Software Engineer<p style="margin:2px 0 0 10px;font-size:8.3pt;">SIMRS（病院情報管理システム：受付、外来、入院、薬局、検査室、会計、レポーティング）を開発。クリニック／保健センター向けSIMRS、Labkesda、個人開業医向けモジュールも担当。Laravel（REST API）＋Vue.js + Quasarで1コードベース開発。</p></td>
+            </tr>
+            <tr>
+              <td style="text-align:center;white-space:nowrap;">2026年</td>
+              <td><strong>Ayasylfiette</strong> Web Developer<p style="margin:2px 0 0 10px;font-size:8.3pt;">VTuberアセット販売Eコマースサイトを構築。商品・決済・注文をECプラットフォームと連携し、顧客向けの相談・直接注文に対応するWhatsApp連携を統合。</p></td>
+            </tr>
+          </table>
+          <div style="text-align:right;font-weight:700;margin-top:3px;">以上</div>
+
+          <div class="r-sec">資格・免許および研修</div>
+          <table style="border-top:none">
+            <tr>
+              <td style="width:22mm;text-align:center;white-space:nowrap;">2024年</td>
+              <td>freeCodeCamp Web Developer プログラム修了（Responsive Web Design / JavaScript Algorithms and Data Structures）</td>
+            </tr>
+          </table>
+
+          <div class="r-sec">技術スキル</div>
+          <div class="r-box">バックエンド： Laravel（Blade、REST API、MVC、OOP）、C#
+フロントエンド：Vue.js、Quasar Framework、HTML / CSS、JavaScript、Bootstrap CSS
+その他：    PWA、REST API連携、WhatsApp連携、MVC設計、デバッグおよび保守、技術指導・講演</div>
+
+          <div class="r-sec">志望動機</div>
+          <div class="r-box">2019年にSMK Taruna Bhakti Depokでソフトウェア工学を卒業し、2021年よりLaravelとVue.jsを中心にフルスタック開発に従事してまいりました。病院情報システム（SIMRS）、Eコマース、LMS、マラソン登録システムなど複数の実務プロジェクトを通じて、要件の把握から設計・開発・保守まで一貫して対応する力を培ってきました。貴社でもこれまでの経験を活かし、貴社の事業に貢献したいと考え、応募いたします。</div>
+
+          <div class="r-sec">自己PR</div>
+          <div class="r-box">SMKでソフトウェア工学を専攻し、2021年から実務でLaravel + Vue.jsを中心としたFullstack開発を行ってきました。代表作である病院情報システム「SIMRS」では、受付から外来・入院・薬局・検査・会計までを一貫したLaravel REST APIとVue.js + Quasarで構築し、1つのコードベースでデスクトップ／モバイルに対応させました。Eコマース、LMS、イベント登録システムなど多様なプロジェクトに加え、LaravelおよびFront-Endのメンター・トレーナーとして基礎から指導した経験があります。インドネシア国内だけでなく日本・韓国のクライアントとのリモート開発にも対応します。</div>
+
+          <div class="r-sec">趣味・特技</div>
+          <div class="r-box" style="min-height:28px;">システムアーキテクチャ研究、UI/UXデザイン設計、技術記事執筆・教育コンテンツ制作</div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="px-4 py-2.5 rounded-xl bg-sumi text-white text-xs font-medium shadow-lg flex items-center gap-2">
-      <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
-      <span>クリップボードにコピーしました</span>
+      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastText">クリップボードにコピーしました</span>
     </div>
   </div>
 
   <script>
-    // Initialize Lucide Icons
+    // 1. Initialize Lucide Icons
     lucide.createIcons();
 
-    // Copy to clipboard with Japanese toast notification
-    function copyText(text) {
+    // 2. Three.js 3D Architectural Geometric Scene (Japanese Minimalist Wireframe & Floating Nodes)
+    (function initThreeScene() {
+      const canvas = document.getElementById('three-canvas');
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 26;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Architectural Group
+      const mainGroup = new THREE.Group();
+      scene.add(mainGroup);
+
+      // Primary Wireframe Icosahedron (Ai-iro Blue)
+      const geo1 = new THREE.IcosahedronGeometry(7.2, 1);
+      const wire1 = new THREE.WireframeGeometry(geo1);
+      const mat1 = new THREE.LineBasicMaterial({ color: 0x1269CC, transparent: true, opacity: 0.14 });
+      const mesh1 = new THREE.LineSegments(wire1, mat1);
+      mesh1.position.set(8.5, 2.5, -4);
+      mainGroup.add(mesh1);
+
+      // Secondary Precision Cube Lattice (Sora Cyan-Slate)
+      const geo2 = new THREE.BoxGeometry(6.5, 6.5, 6.5, 2, 2, 2);
+      const wire2 = new THREE.WireframeGeometry(geo2);
+      const mat2 = new THREE.LineBasicMaterial({ color: 0x6D9AC7, transparent: true, opacity: 0.18 });
+      const mesh2 = new THREE.LineSegments(wire2, mat2);
+      mesh2.position.set(-9.5, -4.5, -6);
+      mainGroup.add(mesh2);
+
+      // Floating Spatial Data Nodes
+      const particleCount = 90;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 44;
+        positions[i + 1] = (Math.random() - 0.5) * 32;
+        positions[i + 2] = (Math.random() - 0.5) * 18 - 4;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x1269CC,
+        size: 0.16,
+        transparent: true,
+        opacity: 0.35
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      mainGroup.add(particles);
+
+      // Mouse & Scroll Parallax State
+      let mouseX = 0, mouseY = 0;
+      let targetX = 0, targetY = 0;
+      let scrollY = window.scrollY;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY;
+        applyDomParallax();
+      }, { passive: true });
+
+      // Smooth DOM Parallax for Bento Cards on Desktop
+      function applyDomParallax() {
+        if (window.innerWidth < 1024) return;
+        document.querySelectorAll('.parallax-el').forEach((el) => {
+          const speed = parseFloat(el.getAttribute('data-speed') || '0');
+          const rect = el.getBoundingClientRect();
+          const offset = (rect.top - window.innerHeight * 0.4) * speed;
+          el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        targetX += (mouseX - targetX) * 0.04;
+        targetY += (mouseY - targetY) * 0.04;
+
+        mesh1.rotation.x += 0.0014;
+        mesh1.rotation.y += 0.0018;
+
+        mesh2.rotation.x -= 0.0012;
+        mesh2.rotation.y += 0.0015;
+
+        particles.rotation.y += 0.0005;
+
+        // 3D Camera & Group Parallax linked to scroll + cursor
+        mainGroup.position.y = scrollY * 0.0045;
+        mainGroup.rotation.y = targetX * 0.14;
+        mainGroup.rotation.x = -targetY * 0.1;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // 3. Form to WhatsApp (+62 858-1704-8266)
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById('waName').value.trim();
+      const company = document.getElementById('waCompany').value.trim() || '個人・未記入';
+      const category = document.getElementById('waCategory').value;
+      const email = document.getElementById('waEmail').value.trim() || '未記入';
+      const message = document.getElementById('waMessage').value.trim();
+
+      const formattedText =
+`【ポートフォリオ経由のお問い合わせ】
+■ お名前：${name}
+■ 貴社名・ご所属：${company}
+■ お問い合わせ種別：${category}
+■ メールアドレス：${email}
+
+■ ご相談内容：
+${message}`;
+
+      const phone = '6285817048266';
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(formattedText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // 4. Rirekisho Modal Controls
+    const modal = document.getElementById('rirekishoModal');
+    function openRirekisho() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeRirekisho() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeRirekisho();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeRirekisho();
+    });
+
+    // 5. Clipboard Copy Helper
+    function copyText(text, labelName) {
       navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById('toast');
-        const label = document.getElementById('copyBtnLabel');
-        
-        label.textContent = 'コピーしました！';
+        const toastText = document.getElementById('toastText');
+        toastText.textContent = `${labelName}をクリップボードにコピーしました`;
         toast.classList.remove('translate-y-16', 'opacity-0');
-        
         setTimeout(() => {
           toast.classList.add('translate-y-16', 'opacity-0');
-          label.textContent = 'ID（itsmebroarif）をコピー';
         }, 2400);
       });
     }
